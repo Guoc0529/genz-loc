@@ -1,0 +1,89 @@
+genz_relocalization:
+  ros__parameters:
+    # Unified operating mode: "slam" builds the relocalization database;
+    # "localization" loads it and queries from the first valid LiDAR scan.
+    mode: "localization"
+
+    database_path: "~/maps/genz_inlier"
+    # Optional JSON string, e.g. '{"shape_radius": 1.0}'. Existing maps use
+    # their saved encoder configuration.
+    inlier_overrides: ""
+
+    # GenZ-LIO outputs used by this package.
+    cloud_topic: "/cloud_registered_body"
+    odom_topic: "/Odometry"
+    map_frame: "map"
+    odom_frame: "camera_init"
+    body_frame: "body"
+    gravity_tf_enable: true
+    gravity_frame: "world"
+    odom_max_gap_s: 0.5
+
+    # SLAM/database generation.
+    keyframe_translation_m: 2.0
+    keyframe_rotation_deg: 10.0
+    keyframe_time_s: 2.0
+    max_points_per_scan: 120000
+
+    # First-frame / retry global relocalization.
+    query_threads: 4        # Thread cap for loading, scan encoding and localization
+    gicp_cache_size: 8      # Recently prepared targets, 0 disables caching
+    log_query_timing: false # Per-stage latency and cache hits
+    mint_top_k: 50
+    top_k: 5
+    verify_min_correspondences: 32
+    verify_min_ransac_inliers: 16
+    verify_min_keypoint_inliers: 8
+    verify_inlier_dist_m: 3.0
+    min_keypoint_inlier_ratio: 0.08
+    max_verify_rmse_m: 3.0
+
+    # Final metric refinement.
+    use_gicp: true
+    gicp_type: "GICP"       # GICP / VGICP / ICP / PLANE_ICP
+    gicp_max_corr_m: 5.0
+    gicp_downsample_m: 0.5
+    gicp_max_error: 1.0   # normalized RMSE-like gate (m), computed from small_gicp accumulated residual
+    fine_gicp_downsample_m: 0.0   # >0 (e.g. 0.20) runs a 2nd fine GICP pass on the winning match
+    fine_gicp_max_corr_m: 1.0
+
+    # If the first scan cannot be verified, query each following scan until success.
+    retry_until_localized: true
+    reanchor_enable: false
+    local_reanchor_enable: false  # continuous scan-to-nearest-keyframe fine GICP tracking
+    reanchor_period_s: 5.0
+    reanchor_max_jump_m: 2.0
+    reanchor_max_yaw_deg: 15.0
+
+    # Multi-frame motion-compensated confirmation & rival ambiguity rejection.
+    confirm_initial_pose: false
+    confirm_min_votes: 2
+    confirm_max_gap_s: 0.5
+    confirm_trans_tol_m: 0.35
+    confirm_rot_tol_deg: 3.0
+    confirm_rival_ratio: 1.15
+    confirm_rival_dist_m: 1.5
+    confirm_rival_angle_deg: 10.0
+    confirm_conflict_cooldown_s: 1.0
+    confirm_conflict_jump_m: 3.0
+    candidate_nms_radius_m: 0.0   # >0 (e.g. 3.0) enforces spatial diversity before GICP
+    rival_error_factor: 1.5       # retain converged rivals up to max_error * factor for ambiguity checks
+
+    # Lost-localization health monitor & automatic confirmed recovery.
+    recovery_enable: false
+    health_check_period_s: 1.0
+    health_inlier_dist_m: 0.5
+    health_min_inlier_ratio: 0.45
+    health_max_keyframe_dist_m: 15.0
+    health_downsample_m: 0.5
+    health_lost_strikes: 3
+    clear_pose_on_lost: true
+
+    # Manual / dispatcher recovery interfaces (/relocalization/reset & /initialpose).
+    initialpose_topic: "/initialpose"
+    initialpose_refine_with_gicp: true
+    initialpose_max_keyframe_dist_m: 15.0
+
+    # RViz/debug visualization. Prior map is sparsely reconstructed from saved keyframes.
+    viz_max_points: 30000
+    viz_map_points_per_keyframe: 1200

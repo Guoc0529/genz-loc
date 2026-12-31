@@ -1,0 +1,51 @@
+# ROS 2 / colcon build outputs
+ros2_ws/build/
+ros2_ws/build_*/
+ros2_ws/install/
+ros2_ws/install_*/
+ros2_ws/log/
+ros2_ws/log_*/
+build/
+install/
+log/
+
+# CMake / C++ build artifacts
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.a
+*.so
+*.dylib
+compile_commands.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Large data, maps, bags, and model weights
+*.bag
+*.db3
+*.mcap
+*.pcd
+*.ply
+*.npz
+*.onnx
+*.engine
+*.trt
+*.pt
+*.pth
+*.tar.gz
+*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~

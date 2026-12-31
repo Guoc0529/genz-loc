@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>genz_relocalization</name>
+  <version>0.1.0</version>
+  <description>GenZ-LIO mapping and global relocalization using the InLiER C++ core.</description>
+  <maintainer email="guo@example.com">Guo</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2_ros</depend>
+  <depend>visualization_msgs</depend>
+  <depend>libzip-dev</depend>
+  <build_depend>eigen</build_depend>
+  <build_depend>nlohmann-json-dev</build_depend>
+  <exec_depend>genz_lio</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
