@@ -12,6 +12,20 @@ ROS 2 (C++17) LiDAR-Inertial Odometry and Global Relocalization system built on 
 
 ---
 
+## Demo
+
+Cross-session real-vehicle global relocalization and automatic lost-localization recovery (18 days between mapping and testing, 227 prior keyframes, 4-LiDAR fusion, 180° reverse return, with two live fault injections & automatic multi-frame recoveries):
+
+<p align="center">
+  <a href="https://github.com/Guoc0529/genz-loc/raw/main/assets/localization_recovery_demo.mp4" title="Download full HD MP4 demo">
+    <img src="assets/localization_recovery_demo.webp" width="960" alt="GenZ-Loc real-vehicle relocalization and lost-localization recovery demo" />
+  </a>
+  <br />
+  <sub>Inline animated preview (46.6s) · <a href="https://github.com/Guoc0529/genz-loc/raw/main/assets/localization_recovery_demo.mp4">Download full HD MP4 (720p, 20 fps)</a></sub>
+</p>
+
+---
+
 ## Features
 
 - **Unified Mapping & Global Relocalization (`mode: "slam"` / `"localization"`)**:
@@ -34,6 +48,9 @@ ROS 2 (C++17) LiDAR-Inertial Odometry and Global Relocalization system built on 
 genz-loc/
 ├── LICENSE
 ├── README.md
+├── assets/
+│   ├── localization_recovery_demo.webp  # Animated README preview
+│   └── localization_recovery_demo.mp4   # Full 720p demo video
 └── ros2_ws/
     └── src/
         ├── genz-lio/              # LiDAR-Inertial Odometry (upstream GPL-2.0)
