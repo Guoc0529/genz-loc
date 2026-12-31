@@ -1,0 +1,54 @@
+# Run GenZ-LIO, SemMap and the semantic-cloud bridge in ONE container.
+#
+#   1) Build the SemMap base image once (from src/sem_map):
+#        cd src/sem_map
+#        docker compose --profile desktop build      # 30-60 min
+#
+#   2) Build this integration image (from ros2_ws):
+#        cd ros2_ws
+#        docker compose -f docker/docker-compose.yaml build
+#
+#   3) Start a long-lived shell:
+#        xhost +local:docker
+#        docker compose -f docker/docker-compose.yaml up -d
+#        docker compose -f docker/docker-compose.yaml exec genz_sem_map bash
+#
+#   4) Inside: ./docker/setup_workspace.sh   (builds all packages)
+#              source install/setup.bash
+#              ros2 launch genz_semantic_map semantic_mapping.launch.py ...
+
+services:
+  genz_sem_map:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        SEM_MAP_IMAGE: sem_map:desktop
+    image: genz_sem_map:desktop
+    container_name: genz_sem_map
+    network_mode: host
+    ipc: host
+    pid: host
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+    working_dir: /genz_ws
+    environment:
+      DISPLAY: "${DISPLAY:-:0}"
+      QT_X11_NO_MITSHM: "1"
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-0}"
+      RMW_IMPLEMENTATION: "${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}"
+    ulimits:
+      rtprio: 99
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - ..:/genz_ws
+      - ../semantic_maps:/data/semantic_maps
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /etc/localtime:/etc/localtime:ro
+    # Uncomment to persist downloaded SemMap models outside the repo.
+    # - ${HOME}/.cache/huggingface:/hf-cache

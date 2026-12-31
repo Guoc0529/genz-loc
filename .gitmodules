@@ -1,0 +1,3 @@
+[submodule "ros2_ws/src/sem_map"]
+	path = ros2_ws/src/sem_map
+	url = https://github.com/rai-opensource/sem_map.git

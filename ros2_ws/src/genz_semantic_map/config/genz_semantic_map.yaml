@@ -1,0 +1,28 @@
+/**:
+  ros__parameters:
+    # GenZ-LIO outputs.
+    cloud_topic: "/cloud_registered"
+    world_frame: "world"
+
+    # SemMap per-pixel traversability (mono16, value/65535 in [0, 1]).
+    traversability_topic: "/sem_map/traversability"
+    camera_info_topic: "/camera/color/camera_info"
+    # Empty -> use CameraInfo.header.frame_id (the optical frame).
+    camera_frame: ""
+
+    # Output 3D semantic cloud; intensity = traversability, rgb = colour ramp.
+    output_topic: "/semantic_map/cloud"
+
+    # Fusion.
+    voxel_size_m: 0.15
+    min_range_m: 0.5
+    max_range_m: 40.0
+    min_traversability: 0.0
+    sync_slop_s: 0.12
+    tf_timeout_s: 0.2
+
+    # Publishing / saving.
+    publish_rate_hz: 1.0
+    max_publish_points: 300000
+    output_dir: "/data/semantic_maps"
+    save_on_shutdown: true

@@ -1,0 +1,32 @@
+# GenZ-LIO + SemMap integration profile.
+#
+# GenZ-LIO publishes:
+#   /Odometry               frame_id=camera_init, child=body  (nav_msgs/Odometry)
+#   /cloud_registered_body  body-frame registered scan
+#   /cloud_registered       camera_init-frame registered scan
+#   static TF world<-camera_init (gravity alignment, world_tf_en)
+#
+# Set the camera topics on the command line or edit them here.
+/**:
+  ros__parameters:
+    pose_topic: "/Odometry"
+    pose_is_odometry: true
+    pointcloud_topic: "/cloud_registered_body"
+    image_topic: "/camera/color/image_raw"
+    camera_info_topic: "/camera/color/camera_info"
+    image_is_compressed: false
+
+    # SemMap treats the pose as already expressed in world_frame (the C++ node
+    # does not check the header). /Odometry is in camera_init, so use that here.
+    # The 3D semantic cloud is re-expressed into the gravity frame 'world' by
+    # genz_semantic_map via TF.
+    world_frame: "camera_init"
+    base_frame: "body"
+    pose_frame: "camera_init"
+
+    # Terrain traversability model; override with seg_layer:= for your scene.
+    seg_layer: "dinov3s_sem_seg_trail_v4"
+
+    # Build the 2.5D elevation map as well (useful for RViz checks).
+    enable_height_map: true
+    enable_bev_fusion: true
